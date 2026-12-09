@@ -1,3 +1,21 @@
 void main() {
-  $END$
+    Path source = Path.of("some_in_file.txt");
+    Path target = Path.of("some_out_file.txt");
+
+    try(BufferedReader in = Files.newBufferedReader(source, StandardCharsets.UTF_8);
+        BufferedWriter out = Files.newBufferedWriter(target, StandardCharsets.UTF_8);
+    ) {
+        String line;
+        int number = 1;
+        while ((line = in.readLine()) != null) {
+            if (line.isEmpty()) {
+                throw new IllegalArgumentException("строка " + number + ": пустая строка запрещена");
+            }
+            out.write(number + ": " + line);
+            out.newLine();
+            number++;
+        }
+    } catch (IOException e) {
+        System.out.println("Ошибка при работе с файлами");
+    }
 }
